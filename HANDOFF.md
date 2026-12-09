@@ -412,3 +412,6 @@ The separate style pass (styleFixesFor) also runs after an individual document i
 
 ## test-deploy/ (a one-time testing snapshot, not part of the main project)
 A folder with a Render + GitHub set-up for trying the wiki with testers and the real AI on a free host: a sign-in door (name and password, feeding the trusted-header mode), a backup of the saved pages to a private GitHub repository, a Dockerfile and a step-by-step README. Nothing outside the folder uses it or was changed for it; keep developing the wiki as before and delete the folder when the testing is over. Its tests run with node --test test-deploy/test/proxy.test.mjs test-deploy/test/git-sync.test.mjs (not part of npm test). The git backup was tested against a local repository, and the whole start-up (door, sign-in, wiki, library page) against a local run; it has not been run on Render or against GitHub.
+
+## Where the code lives now
+The wiki has moved to the repository **sarcher89/Planet-DDS-Atlas** (the person's own GitHub account, separate from Ward's). Its `main` is the wiki; the Next.js 'portal-template' app that was `main` before is kept on the branch `portal-template`. Work continues on the branch `claude/lucid-heisenberg-urrlnj` and is pushed to `main` too. The old WardPlanet/Customer-Portal-002 remote is kept locally as `ward` and is no longer pushed to.

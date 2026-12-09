@@ -36,7 +36,7 @@ Someone who is not on the roster can sign in but is only a reader.
 
 ### 4. Render
 1. Create a free account at render.com and connect your GitHub account.
-2. **New, Web Service**, choose this repository and the branch you want to test.
+2. **New, Web Service**, choose the repository `sarcher89/Planet-DDS-Atlas` and the branch `main` (the wiki is `main` there; the earlier Next.js app is kept on the branch `portal-template`).
 3. Settings:
    - **Language:** Docker
    - **Dockerfile Path:** `./test-deploy/Dockerfile`
