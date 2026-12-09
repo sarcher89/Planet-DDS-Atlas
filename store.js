@@ -1256,6 +1256,7 @@
             window.TRUSTED_SIGN_IN = true;
             document.documentElement.classList.add('trusted-sign-in');
             this.signedInAs = me;
+            window.SIGN_OUT_URL = me.signOutUrl || '';
             this.setActor(me.name);
             if (!me.onTeam) {
               window.EMPLOYEE_MODE = true;

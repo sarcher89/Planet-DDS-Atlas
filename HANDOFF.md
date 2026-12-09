@@ -415,3 +415,8 @@ A folder with a Render + GitHub set-up for trying the wiki with testers and the 
 
 ## Where the code lives now
 The wiki has moved to the repository **sarcher89/Planet-DDS-Atlas** (the person's own GitHub account, separate from Ward's). Its `main` is the wiki; the Next.js 'portal-template' app that was `main` before is kept on the branch `portal-template`. Work continues on the branch `claude/lucid-heisenberg-urrlnj` and is pushed to `main` too. The old WardPlanet/Customer-Portal-002 remote is kept locally as `ward` and is no longer pushed to.
+
+### Sign out on the test deployment
+- When the host sets `SIGN_OUT_URL` (the test door does: `/__signout`), `/api/me` returns it and the dark bar at the top shows "Signed in as <name>" and a Sign out link (library-ui.js `mountActing`, styles.css). Without it the bar stays hidden as before.
+- `test-deploy/proxy.mjs`: `/__signout` page and `/__signout-reset` (answers 401) make the browser forget the remembered Basic sign-in. Neither counts as a wrong-password attempt.
+- A Basic sign-in cannot be truly ended by a server; closing all browser windows also works. Entra sign-in will have its own sign-out later (set `SIGN_OUT_URL` to it).

@@ -272,6 +272,18 @@
     ['acting-slot'].forEach(function (slotId) {
       var slot = document.getElementById(slotId);
       slot.textContent = '';
+      // Behind a sign-in: no "Acting as" menu, just who is signed in and a way to sign out (when the host offers one)
+      if (window.TRUSTED_SIGN_IN) {
+        if (window.SIGN_OUT_URL) {
+          document.documentElement.classList.add('has-sign-out');
+          var me = window.Store.signedInAs || {};
+          slot.appendChild(el('span', 'signed-in-as', 'Signed in as ' + (me.name || me.email || 'you')));
+          var signOut = el('a', 'sign-out-link', 'Sign out');
+          signOut.href = window.SIGN_OUT_URL;
+          slot.appendChild(signOut);
+        }
+        return;
+      }
       // Department (only when there is more than one, as in the Claude artifact): switching reloads the page as that department
       var departments = window.Store.teams ? window.Store.teams() : [];
       // (In the artifact it is always there, even with one team, because Admin and Public are chosen from it.)

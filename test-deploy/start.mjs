@@ -33,6 +33,7 @@ const child = spawn(process.execPath, ['server.js'], {
     DRAFTS_DIR: process.env.DRAFTS_DIR || dataDir + '/drafts',
     TEAMS_DIR: process.env.TEAMS_DIR || dataDir + '/teams',
     TRUSTED_EMAIL_HEADER: header,
+    SIGN_OUT_URL: '/__signout',   // the wiki shows a Sign out button that goes to the door's sign-out page
     TRUSTED_PROXY_IPS: '127.0.0.1,::1,::ffff:127.0.0.1'   // only the door in front of it can talk to the wiki
   })
 });

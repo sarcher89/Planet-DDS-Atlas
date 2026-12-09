@@ -53,7 +53,7 @@ app.get('/api/me', async function (req, res) {
     if (!isTrustedMode()) { return res.json({ trusted: false }); }
     var team = await readTeam();
     var who = identify(req, team);
-    res.json({ trusted: true, name: who.actor.name, email: who.email, onTeam: who.onTeam, lead: who.onTeam && who.actor.roles.indexOf(team.lead) >= 0 });
+    res.json({ trusted: true, name: who.actor.name, email: who.email, onTeam: who.onTeam, lead: who.onTeam && who.actor.roles.indexOf(team.lead) >= 0, signOutUrl: process.env.SIGN_OUT_URL || '' });
   } catch (error) {
     sendError(res, error.httpStatus || 401, error.code || 'not_signed_in', error.message);
   }

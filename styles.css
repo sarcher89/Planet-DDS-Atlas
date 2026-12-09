@@ -2995,7 +2995,10 @@ td > .lib-row-sub:has(> .badge) { margin-top: var(--space-2); }
 .changes-notice { width: calc(100% - 64px); max-width: calc(var(--content-max) - 64px); }
 
 /* Behind the company sign-in the server knows who is signed in, so the testing bar (the stand-in for signing in) is not shown */
-.trusted-sign-in .demo-bar { display: none; }
+.trusted-sign-in:not(.has-sign-out) .demo-bar { display: none; }
+/* ...unless the host offers a sign-out: then the bar only says who is signed in and carries the Sign out link */
+.trusted-sign-in .demo-tag { display: none; }
+.demo-bar .sign-out-link { color: #E6E8F0; text-decoration: underline; }
 
 /* ---------- AI suggestions after an import: approve or deny each ---------- */
 .import-bars { display: grid; gap: var(--space-2); margin: 0 0 var(--space-5); }

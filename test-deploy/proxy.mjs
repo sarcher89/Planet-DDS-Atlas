@@ -45,6 +45,21 @@ export function createProxy({ users, header, target, realm = 'Wiki test', maxFai
   return http.createServer((request, response) => {
     if (request.url === '/__health') { response.writeHead(200, { 'Content-Type': 'text/plain' }); response.end('ok'); return; }
 
+    // Sign out. Browsers remember a Basic sign-in, so the page sends a deliberately wrong one to make the browser forget the real one.
+    if (request.url === '/__signout-reset') {
+      response.writeHead(401, { 'WWW-Authenticate': 'Basic realm="' + realm + '", charset="UTF-8"', 'Content-Type': 'text/plain' });
+      response.end('signed out');
+      return;
+    }
+    if (request.url === '/__signout') {
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      response.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signed out</title>'
+        + '<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem">'
+        + '<h1>You are signed out</h1><p>Close this window, or <a href="/">sign in again</a>.</p>'
+        + '<script>fetch("/__signout-reset",{headers:{Authorization:"Basic "+btoa("signed-out:signed-out")}}).catch(function(){});</script>');
+      return;
+    }
+
     const ip = request.socket.remoteAddress || '';
     const now = Date.now();
     if (tooManyFailures(ip, now)) { response.writeHead(429, { 'Content-Type': 'text/plain' }); response.end('Too many wrong passwords. Try again in a few minutes.'); return; }
